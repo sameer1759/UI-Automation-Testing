@@ -1,0 +1,14 @@
+[
+  {
+    "titlePrefix":"Tech Conference",
+    "description":"Annual technology conference for developers",
+    "city":"Hyderabad",
+    "venue":"HICC Convention Center",
+    "dateTime":"2027-6-15T10:00",
+    "price":"1500",
+    "totalSeats":"100",
+    "fullName": "Rahul Shetty",
+    "email":"rahul.student@example.com",
+    "phone":"9876543210"
+  }
+]
