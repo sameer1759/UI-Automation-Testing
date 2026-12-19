@@ -1,0 +1,14 @@
+[
+  {
+    "email": "sam1@gmail.com",
+    "pass" : "sam@1"
+  },
+  {
+    "email": "sam2@gmail.com",
+    "pass" : "sam@2"
+  },
+  {
+    "email": "sam3@gmail.com",
+    "pass" : "sam@3"
+  }
+]

@@ -1,30 +1,39 @@
 package Test;
 
 import com.microsoft.playwright.Locator;
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import pages.*;
+import utils.DataProviderUtil;
+
+import java.io.IOException;
+import java.util.HashMap;
 
 public class FrameworkBuildDataDrivenTest extends TestBase{
 
 
 
+        @DataProvider(name="eventBookingData")
+        public Object[][]  eventBookingData() throws IOException {
+            return DataProviderUtil.getJasonToMap("/src/test/eventBookingData.json");
 
-        @Test //invoke browser
-        public void test1(){
-            String eventTitle = "BGMI SCRIMS";
+        }
+        @Test (dataProvider = "eventBookingData")//invoke browser
+
+        public void test1(HashMap<String, String> data){
             LoginPage loginpage = new LoginPage(page,base_url);
             DashboardPage dashboardPage=loginpage.LoginToApplication();
             dashboardPage.waitForEventLoad();
             AdminEventspage adminEventspage= new AdminEventspage(page);
             adminEventspage.goTo();
             adminEventspage.createEvent(
-                    eventTitle,
-                    "5CR- PRIZEPOOL",
-                    "WARDHA",
-                    "CIRCUS GROUND",
-                    "2027-12-31T10:00",
-                    "100",
-                    "500"
+                    data.get("titlePrefix"),
+                    data.get("description"),
+                    data.get("city"),
+                    data.get("venue"),
+                    data.get("dateTime"),
+                    data.get("price"),
+                    data.get("totalSeats")
             );
 
 
@@ -32,16 +41,16 @@ public class FrameworkBuildDataDrivenTest extends TestBase{
 
             EventPage eventpage = new EventPage(page);
             eventpage.goTo();
-            eventpage.findEventCard(eventTitle);
-            int seatNumBeforeBooking = eventpage.getSeatsCount(eventTitle);
-            eventpage.proceedToBookingEvent(eventTitle);
+            eventpage.findEventCard(data.get("titlePrefix"));
+            int seatNumBeforeBooking = eventpage.getSeatsCount(data.get("titlePrefix"));
+            eventpage.proceedToBookingEvent(data.get("titlePrefix"));
 
             //Fill up form
             BookingFormPage bookingformpage = new BookingFormPage(page);
             bookingformpage.fillAndConfirm(
-                    "Sameer Dukare",
-                    "sameerdukare07@gmail.com",
-                    "8080981759"
+                    data.get("fullName"),
+                    data.get("email"),
+                    data.get("phone")
             );
 
             //Validating the bookings

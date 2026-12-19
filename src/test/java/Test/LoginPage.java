@@ -1,17 +1,23 @@
+package Test;
+
 import com.microsoft.playwright.*;
 import com.microsoft.playwright.options.AriaRole;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+import pages.DashboardPage;
 
-import java.nio.file.Paths;
-
-public class loginpage {
+public class LoginPage {
     Playwright playwright;
     Browser browser;
     Page page;
     BrowserContext context;
+
+    public LoginPage(Page page, String baseUrl) {
+
+    }
+
     @BeforeMethod
     public void setup()
     {
@@ -72,5 +78,8 @@ public class loginpage {
 //                .setPath(Paths.get("trace.zip")));
     }
 
+    public DashboardPage LoginToApplication() {
+        return null;
+    }
 }
 

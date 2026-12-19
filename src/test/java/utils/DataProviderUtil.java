@@ -11,7 +11,7 @@ import java.util.HashMap;
 import java.util.List;
 
 public class DataProviderUtil {
-    public Object[][] getJasonToMap() throws IOException {
+    public static Object[][] getJasonToMap(String s) throws IOException {
         String jsonContent = new String(Files.readAllBytes(
                 Paths.get(System.getProperty("user.dir") + "/src/test/resources/testdata_TC1.json")));
 
@@ -22,5 +22,6 @@ public class DataProviderUtil {
         for (int i = 0; i < list.size(); i++) {
             table[i][0] = list.get(i);
         }
+        return table;
     }
 }

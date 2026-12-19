@@ -1,3 +1,5 @@
+package Test;
+
 import com.microsoft.playwright.*;
 import com.microsoft.playwright.options.AriaRole;
 import org.testng.annotations.BeforeMethod;
@@ -12,7 +14,7 @@ public class MockWebTest {
     Browser browser;
     Page page;
 
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     public void setup()
     {
         playwright = Playwright.create();
@@ -21,7 +23,7 @@ public class MockWebTest {
         page.navigate("https://eventhub.rahulshettyacademy.com/events");
 
     }
-    @Test
+    @Test(groups = "smoke")
     public void MockTest()
     {
         page.getByLabel("Email").fill("sameerdukare07@gmail.com");

@@ -1,3 +1,5 @@
+package Test;
+
 import com.microsoft.playwright.*;
 import com.microsoft.playwright.options.AriaRole;
 import org.testng.annotations.BeforeMethod;
@@ -7,12 +9,12 @@ import java.nio.file.Paths;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
-public class UiValidation {
+public class uivalidation {
     Playwright playwright;
     Browser browser;
     Page page;
 
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     public void setup()
     {
         playwright = Playwright.create();
@@ -21,7 +23,7 @@ public class UiValidation {
         page.navigate("https://rahulshettyacademy.com/AutomationPractice/");
 
     }
-    @Test
+    @Test(groups = "smoke")
     public void popupvalidation()
     {
         assertThat(page.getByPlaceholder("Hide/Show Example")).isVisible();

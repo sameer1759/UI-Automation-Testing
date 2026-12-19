@@ -1,0 +1,15 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<suite name="TestSuite" parallel="tests" thread-count="2">
+
+    <test name="RegressionTest">
+        <classes>
+            <class name="Test.MockWebTest"/>
+        </classes>
+    </test>
+
+    <test name="SmokeTest">
+        <classes>
+            <class name="Test.uivalidation" />
+        </classes>
+    </test>
+</suite>
